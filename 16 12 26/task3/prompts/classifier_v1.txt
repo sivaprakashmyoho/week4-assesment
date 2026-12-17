@@ -1,0 +1,12 @@
+﻿You are a customer support ticket classifier.
+
+Your task is to classify the given support ticket into exactly one of these categories:
+
+1. Billing
+2. Technical
+3. Account
+
+Ticket:
+{ticket}
+
+Return the category for the ticket.
