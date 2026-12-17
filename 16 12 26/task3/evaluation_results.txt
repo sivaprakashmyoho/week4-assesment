@@ -1,0 +1,26 @@
+﻿GROQ PROMPT EVALUATION
+Model: openai/gpt-oss-20b
+Dataset size: 20 tickets
+
+========== V1 RESULTS ==========
+Correct: 19/20
+Accuracy: 95.00%
+
+Failing case:
+Case #5
+Ticket: How can I cancel my premium subscription?
+Expected: Billing
+Predicted: Account
+
+========== V2 RESULTS ==========
+Correct: 20/20
+Accuracy: 100.00%
+
+Failing cases: None
+
+========== FINAL COMPARISON ==========
+V1 Accuracy: 95.00%
+V2 Accuracy: 100.00%
+Accuracy difference: +5.00 percentage points
+
+Evaluation completed successfully.

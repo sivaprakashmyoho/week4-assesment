@@ -1,0 +1,20 @@
+﻿{"ticket":"I was charged twice for my monthly subscription.","expected":"Billing"}
+{"ticket":"Please refund the payment I made yesterday.","expected":"Billing"}
+{"ticket":"I have not received the invoice for my last purchase.","expected":"Billing"}
+{"ticket":"My credit card payment keeps getting declined.","expected":"Billing"}
+{"ticket":"How can I cancel my premium subscription?","expected":"Billing"}
+{"ticket":"The app crashes every time I open the dashboard.","expected":"Technical"}
+{"ticket":"I cannot upload PDF files to the application.","expected":"Technical"}
+{"ticket":"The website shows a server error when I submit a form.","expected":"Technical"}
+{"ticket":"The application is extremely slow today.","expected":"Technical"}
+{"ticket":"I get a blank screen after updating the software.","expected":"Technical"}
+{"ticket":"I want to change the email address on my account.","expected":"Account"}
+{"ticket":"Please help me reset my username.","expected":"Account"}
+{"ticket":"How do I update my profile picture?","expected":"Account"}
+{"ticket":"I forgot my password and need to reset it.","expected":"Account"}
+{"ticket":"Please deactivate my user account.","expected":"Account"}
+{"ticket":"My invoice shows an incorrect amount.","expected":"Billing"}
+{"ticket":"The mobile application freezes during startup.","expected":"Technical"}
+{"ticket":"I need to update my phone number in my profile.","expected":"Account"}
+{"ticket":"I was charged for a subscription I did not renew.","expected":"Billing"}
+{"ticket":"I cannot access my account settings to change my name.","expected":"Account"}

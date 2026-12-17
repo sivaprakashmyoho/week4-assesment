@@ -1,0 +1,67 @@
+diff --git "a/.\\task3\\prompts\\classifier_v1.txt" "b/.\\task3\\prompts\\classifier_v2.txt"
+index 3b8b39f..24e6b8d 100644
+--- "a/.\\task3\\prompts\\classifier_v1.txt"
++++ "b/.\\task3\\prompts\\classifier_v2.txt"
+@@ -1,12 +1,56 @@
+-∩╗┐You are a customer support ticket classifier.
++∩╗┐You are an expert customer support ticket classifier.
+ 
+-Your task is to classify the given support ticket into exactly one of these categories:
++Your task is to classify each support ticket into exactly one category.
+ 
+-1. Billing
+-2. Technical
+-3. Account
++CATEGORY DEFINITIONS:
++
++1. Billing:
++   Payment problems, duplicate charges, refunds, invoices,
++   subscriptions, and payment failures.
++
++2. Technical:
++   Application errors, crashes, login failures caused by bugs,
++   performance problems, and file upload issues.
++
++3. Account:
++   Profile updates, email changes, username changes,
++   password resets, and account access or settings requests.
++
++CLASSIFICATION RULES:
++
++- Select only one category.
++- Choose the category that best represents the customer's main issue.
++- Do not invent information that is not present in the ticket.
++- If a ticket is ambiguous, choose the most likely category.
++- Do not include explanations.
++
++EXAMPLES:
++
++Ticket: I was charged twice for my subscription.
++Category: Billing
++
++Ticket: The application crashes whenever I open it.
++Category: Technical
++
++Ticket: I want to change the email address linked to my profile.
++Category: Account
++
++Ticket: I paid successfully but my invoice is missing.
++Category: Billing
++
++Ticket: I cannot upload a document because the application shows an error.
++Category: Technical
++
++NOW CLASSIFY THIS TICKET:
+ 
+ Ticket:
+ {ticket}
+ 
+-Return the category for the ticket.
++OUTPUT FORMAT:
++Return exactly one valid JSON object:
++{"category": "Billing"}
++
++Replace Billing with exactly one of:
++Billing, Technical, Account.
++
++Do not return Markdown, code fences, or additional text.
