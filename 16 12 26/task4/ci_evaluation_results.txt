@@ -1,0 +1,20 @@
+
+========== CI PROMPT QUALITY CHECK ==========
+Running fresh evaluation for Prompt V2...
+
+========== EVALUATING V2 ==========
+
+01–20: All 20 tickets PASS.
+
+V2 RESULTS
+Correct: 20/20
+Accuracy: 100.00%
+
+No failing cases.
+
+========== CI RESULTS ==========
+V2 Accuracy: 100.00%
+Minimum Required: 85.00%
+PASS: Prompt quality meets the required threshold.
+
+Evaluation Status: SUCCESS
