@@ -1,0 +1,37 @@
+{
+    "user_question": "You MUST call BOTH tools. First call get_order_status with order_id 1042. Then call calculate_discount with amount 8000 and percent 15. Do not answer until both tools have been called.",
+    "model_selected_tool": {
+        "name": "get_order_status",
+        "arguments": "{\"order_id\":1042}"
+    },
+    "executed_tools": {
+        "get_order_status": {
+            "success": true,
+            "order": {
+                "order_id": 1042,
+                "status": "Shipped"
+            }
+        },
+        "calculate_discount": {
+            "success": true,
+            "original_amount": 8000,
+            "discount_percent": 15,
+            "discount_amount": 1200.0,
+            "final_amount": 6800.0
+        }
+    },
+    "final_ai_response": "**Order Status (ID 1042):**  \n- The order has been **Shipped**.\n\n**Discount Calculation (Amount $8,000 at 15%):**  \n- **Original amount:** $8,000  \n- **Discount percent:** 15%  \n- **Discount amount:** $1,200  \n- **Final amount after discount:** $6,800\n\nSo, the shipped order is confirmed, and applying a 15 % discount to $8,000 reduces it to $6,800.",
+    "unknown_order_test": {
+        "success": false,
+        "error": "Order 9999 not found."
+    },
+    "unknown_tool_test": {
+        "success": false,
+        "error": "Unknown tool: delete_customer"
+    },
+    "write_confirmation_test": {
+        "success": false,
+        "confirmed": false,
+        "message": "Action cancelled. User confirmation required."
+    }
+}

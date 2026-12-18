@@ -53,42 +53,6 @@ def create_prompt(invoice_text):
     return prompt
 
 
-def extract_invoice(invoice_text):
-
-    prompt = create_prompt(invoice_text)
-
-    response = client.chat.completions.create(
-        model="openai/gpt-oss-20b",
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
-        response_format={
-            "type": "json_object"
-        },
-        temperature=0
-    )
-
-    raw_output = response.choices[0].message.content
-
-    parsed_output = json.loads(raw_output)
-
-    return parsed_output
-
-
-for index, invoice in enumerate(invoices, start=1):
-
-    print(f"\n========== INVOICE {index} ==========")
-
-    try:
-        result = extract_invoice(invoice)
-
-        print(json.dumps(result, indent=4))
-
-    except Exception as error:
-        print("Extraction failed:", error)
 
 
 def test_without_json_mode(invoice_text):
@@ -124,10 +88,12 @@ print("\n========== WITHOUT JSON MODE EXPERIMENT ==========")
 cleaning_count = 0
 valid_count = 0
 api_failure_count = 0
+attempted_count = 0
 
 for index, invoice in enumerate(invoices, start=1):
 
     try:
+        attempted_count += 1
         raw_output, needs_cleaning = test_without_json_mode(invoice)
 
         print(f"\nInvoice {index}")
@@ -150,10 +116,14 @@ for index, invoice in enumerate(invoices, start=1):
 
 print("\n========== CLEANING SUMMARY ==========")
 print(f"Total invoices: {len(invoices)}")
+print(f"Attempted invoices: {attempted_count}")
+print(f"Not attempted: {len(invoices) - attempted_count}")
 print(f"Successful responses: {valid_count + cleaning_count}")
 print(f"Outputs needing cleaning: {cleaning_count}")
 print(f"Valid JSON without cleaning: {valid_count}")
 print(f"API failures: {api_failure_count}")
 
-if api_failure_count:
-    print("Cleaning experiment incomplete due to API failures.")
+if attempted_count < len(invoices) or api_failure_count > 0:
+    print("Cleaning experiment incomplete.")
+else:
+    print("Cleaning experiment completed successfully.")
