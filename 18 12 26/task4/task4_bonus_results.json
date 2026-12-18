@@ -1,0 +1,56 @@
+
+{
+    "experiment_1": {
+        "name": "Increase top_k for legal compliance",
+        "question": "What are the employee's responsibilities regarding legal compliance?",
+        "before": {
+            "top_k": 2,
+            "relevant_page_found": false
+        },
+        "after": {
+            "top_k": 4,
+            "relevant_page_found": true,
+            "page": 30
+        }
+    },
+    "experiment_2": {
+        "name": "Section-heading query rewriting",
+        "question": "What specific employee behaviours are considered misconduct?",
+        "before": {
+            "relevant_page_found": false
+        },
+        "after": {
+            "relevant_page_found": true,
+            "page": 24,
+            "rank": 3
+        },
+        "alternative_rewrite": {
+            "name": "Policy-vocabulary query rewriting",
+            "relevant_page_found": true,
+            "page": 24,
+            "rank": 1
+        }
+    },
+    "experiment_3": {
+        "name": "Increase top_k for early departure",
+        "question": "Can employees leave the workplace before scheduled working hours?",
+        "before": {
+            "top_k": 4,
+            "relevant_page_found": false
+        },
+        "after": {
+            "top_k": 5,
+            "relevant_page_found": true,
+            "page": 20,
+            "generated_answer_correct": true
+        }
+    },
+    "negative_experiment": {
+        "name": "Smaller chunk size",
+        "original_chunk_size": 512,
+        "new_chunk_size": 256,
+        "original_chunks": 102,
+        "new_chunks": 222,
+        "result": "Page 24 was not retrieved in the top 4."
+    }
+}

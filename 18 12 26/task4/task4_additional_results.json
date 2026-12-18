@@ -1,0 +1,30 @@
+{
+    "casual_leave": {
+        "relevant_page": 39,
+        "rank": 1,
+        "result": "Successful retrieval"
+    },
+    "late_arrival": {
+        "relevant_page": 20,
+        "rank": 3,
+        "result": "Relevant attendance information retrieved"
+    },
+    "early_departure": {
+        "before_top_k": 4,
+        "before_page_20_found": false,
+        "after_top_k": 5,
+        "after_page_20_found": true,
+        "generated_answer_correct": true
+    },
+    "confidentiality_exceptions": {
+        "relevant_page": 22,
+        "rank": 1,
+        "result": "Successful retrieval"
+    },
+    "improper_disclosure": {
+        "relevant_page": 23,
+        "rank": 1,
+        "generated_answer_correct": true,
+        "result": "Successful retrieval and generation"
+    }
+}
